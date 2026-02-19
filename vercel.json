@@ -1,0 +1,25 @@
+{
+  "buildCommand": "node generate-manifest.js",
+  "outputDirectory": ".",
+  "rewrites": [],
+  "headers": [
+    {
+      "source": "/public/images/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/public/images.json",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        }
+      ]
+    }
+  ]
+}
